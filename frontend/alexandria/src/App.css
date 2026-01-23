@@ -1,0 +1,258 @@
+:root {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d5a7b 25%, #8b6f47 75%, #a0826d 100%);
+  --color-text: #f5f1e8;
+}
+
+.Background {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px
+    );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.App {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  background: radial-gradient(circle at 20% 50%, rgba(139, 111, 71, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(45, 90, 123, 0.2) 0%, transparent 50%);
+}
+
+text {
+  color: var(--color-text);
+}
+
+.Banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin-bottom: 10px;
+  z-index: 100;
+}
+
+.Logo {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.Logo--react {
+  width: 100px;
+  height: 100px;
+  animation: Logo--spin infinite 20s linear;
+}
+
+.Logo--lynx {
+  width: 100px;
+  height: 100px;
+  animation: Logo--shake infinite 0.5s ease;
+}
+
+@keyframes Logo--spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes Logo--shake {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.Content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.Arrow {
+  width: 24px;
+  height: 24px;
+}
+
+.Title {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.SearchContainer {
+  width: 100%;
+  max-width: 600px;
+  padding: 0 20px;
+  margin-bottom: 30px;
+}
+
+.SearchInput {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.BookGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 20px;
+  padding-bottom: 40px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* @media (orientation: landscape) {
+  .BookGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+} */
+ 
+.BookCard {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.BookCoverContainer {
+  width: 100%;
+  height: 200px;
+  background-color: #ddd;
+  display: block;
+  align-items: center;
+  justify-content: center;
+}
+
+.BookCover {
+  height: 100%;
+  width: auto;
+}
+
+.BookCoverPlaceholder {
+  width: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0e0e0;
+}
+
+.PlaceholderText {
+  font-size: 48px;
+}
+
+.BookInfo {
+  padding: 16px;
+}
+
+.BookTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.BookAuthor {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.BookSummary {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.BookStatus {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.StatusAvailable {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.StatusBorrowed {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.StatusReserved {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.LoadingText {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 20px;
+}
+
+.ErrorText {
+  font-size: 16px;
+  color: #ff6b6b;
+  margin-top: 20px;
+}
+
+.Subtitle {
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.Description {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 15rpx;
+}
+
+.Hint {
+  font-size: 12px;
+  margin: 5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+
